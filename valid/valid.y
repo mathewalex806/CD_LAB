@@ -1,43 +1,38 @@
 %{
-
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-int valid = 1;
+int valid = 1;    
 %}
 
-%token DIGIT LETTER 
+%token DIGIT LETTER
 
 %%
-
 start:
-    LETTER 
+    LETTER s
 ;
 
-s:
-    LETTER s
-    | DIGIT s
+s: LETTER
+    | DIGIT
     |
 ;
 
 
 %%
 
-int yyerror(char *s)
+void yyerror(char *s)
 {
-    printf("Error occured : %s",s);
+    printf("Error occurred %s", s);
     valid = 0;
-    return 1;
 }
 
-
-int main(void)
+int main()
 {
-    printf("Enter name to be tested :");
+    printf("Enter identifier : ");
     yyparse();
     if (valid)
-    {
-        printf("Valid identifier");
-    }
+    printf("Valid identifier");
+    else
+    printf("Invalid identifier");
+
     return 0;
 }
